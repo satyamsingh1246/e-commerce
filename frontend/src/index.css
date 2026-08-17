@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #0f172a;
+  background: #f8fafc;
+  --page-bg: #f8fafc;
+  --page-bg-strong: #eef2ff;
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --card-border: rgba(148, 163, 184, 0.22);
+  --surface-soft: rgba(255, 255, 255, 0.75);
+  --surface-strong: #ffffff;
+  --text-primary: #0f172a;
+  --text-soft: #475569;
+  --muted: #64748b;
+  --shadow-soft: rgba(15, 23, 42, 0.08);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.dark {
+  --page-bg: #020817;
+  --page-bg-strong: #0f172a;
+  --card-bg: rgba(15, 23, 42, 0.96);
+  --card-border: rgba(148, 163, 184, 0.18);
+  --surface-soft: rgba(15, 23, 42, 0.9);
+  --surface-strong: #111827;
+  --text-primary: #e2e8f0;
+  --text-soft: #cbd5e1;
+  --muted: #94a3b8;
+  --shadow-soft: rgba(15, 23, 42, 0.55);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(168, 85, 247, 0.18), transparent 20%),
+    radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.2), transparent 22%),
+    var(--page-bg);
+  color: var(--text-primary);
+}
+
+html.dark body,
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-slate-700,
+html.dark .text-slate-600,
+html.dark .text-slate-500,
+html.dark .text-slate-400,
+html.dark .text-slate-300 {
+  color: var(--text-primary) !important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.theme-shell {
+  transition: background-color 0.35s ease, color 0.35s ease;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0));
+}
+
+html.dark .theme-shell {
+  background: linear-gradient(180deg, rgba(2,8,23,0.85), rgba(15,23,42,0.7));
+}
+
+.product-card {
+  animation: cardFadeUp 0.5s ease both;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 22px 50px var(--shadow-soft);
+}
+
+@keyframes cardFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(139, 92, 246, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.28);
+  }
+}
+
+@keyframes floaty {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.glow-hover:hover {
+  animation: pulseGlow 1.4s ease-in-out infinite;
+}
+
+.floating-card {
+  animation: floaty 5s ease-in-out infinite;
+}
